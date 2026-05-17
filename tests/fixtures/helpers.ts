@@ -10,8 +10,8 @@ export const DEMO_PASSWORD = "admin123";
 /** Wait for CRM app to be ready (Layout sidebar rendered). */
 export async function waitForAppReady(page: Page) {
   await page.waitForLoadState("domcontentloaded");
-  // Wait for sidebar or main content — Layout.tsx renders these
-  await expect(page.getByTestId("main-content").or(page.getByTestId("sidebar-collapse-btn"))).toBeVisible({ timeout: 10000 });
+  // Wait for main content area — Layout.tsx renders this
+  await expect(page.getByTestId("main-content").first()).toBeVisible();
 }
 
 /** Quick-login via the demo cards on the login page. */

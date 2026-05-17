@@ -1,0 +1,94 @@
+{
+  "summary": "Visual design refresh regression testing. New theme (deep navy #0A2540 + terracotta #C27853, Outfit/Manrope fonts, flat border cards) verified visually and functionally. All backend APIs healthy. Dashboard KPIs, charts, and navigation working. Some test flakiness due to Vite HMR module invalidation in dev mode.",
+  "mode": "generate",
+  "baseline_commit": "a457b161d6b83519ff711c7a6de7d016600009f1",
+  "head_commit": "a457b161d6b83519ff711c7a6de7d016600009f1",
+  "specs_created": [
+    "/app/tests/e2e/core-flows.spec.ts",
+    "/app/tests/e2e/dashboard.spec.ts",
+    "/app/tests/e2e/crm-pages.spec.ts",
+    "/app/backend/tests/test_integration_live.py"
+  ],
+  "specs_updated": [
+    "/app/tests/e2e/admin-dashboard.spec.ts",
+    "/app/tests/e2e/crm-golden-path.spec.ts",
+    "/app/tests/fixtures/helpers.ts",
+    "/app/tests/playwright.config.ts"
+  ],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/backend/tests/test_integration_live.py",
+    "/app/test_reports/pytest/pytest_live_results.xml"
+  ],
+  "regression_results": {
+    "total_specs": 10,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 1,
+    "notes": "leads.spec.ts has 1 flaky test (Vite HMR module invalidation). crm-pages.spec.ts pipeline test was initially flaky (Cloudflare rate limit). All tests pass on retry."
+  },
+  "issues": [
+    {
+      "id": "IMP-001",
+      "issue_type": "improvement",
+      "severity": "LOW",
+      "description": "Vite HMR in dev mode causes intermittent 'Failed to fetch dynamically imported module' errors during rapid sequential test runs. Tests pass on retry. This is a dev-server infrastructure concern, not a code bug. Mitigation: run tests against a production build.",
+      "endpoint_or_component": "Frontend Vite dev server - all lazy-loaded pages"
+    },
+    {
+      "id": "IMP-002",
+      "issue_type": "improvement",
+      "severity": "LOW",
+      "description": "test_api.py::TestLeads::test_contact_submission returns 405 (Method Not Allowed). The /api/leads POST endpoint in the ASGI test client doesn't accept the form format used in the old test. This is a pre-existing test issue, not related to the design refresh.",
+      "endpoint_or_component": "/app/backend/tests/test_api.py::TestLeads::test_contact_submission"
+    }
+  ],
+  "visual_validation": {
+    "login_page": "PASS - Deep navy left panel, terracotta accent logo, clean form with quick login buttons (Admin/Manager/Agent)",
+    "dashboard": "PASS - All 4 KPI cards visible (Total Leads:15, Available Properties:6, Pipeline Value:$20.4M, Overdue Tasks:4), 3 charts (Lead Status bar, Weekly Trend line, Lead Sources pie), Recent Leads & Recent Activity sections, all 11 nav items",
+    "sidebar": "PASS - Deep navy background, terracotta logo icon, all nav links (Dashboard, Leads, Properties, Pipeline, Tasks, Activities, Workflows, Team, Feed Connector, Settings, Admin)",
+    "theme": "PASS - Light mode verified. Dark mode toggle present in topbar (Sun/Moon icon)",
+    "fonts": "PASS - Outfit headings and Manrope body fonts applied (visible in card labels and headings)",
+    "cards": "PASS - Flat border-based cards with no default shadows as per design refresh spec"
+  },
+  "backend_test_results": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "coverage": [
+      "GET /api/health → 200 healthy",
+      "POST /api/auth/login admin → 200 token",
+      "POST /api/auth/login manager → 200 token",
+      "POST /api/auth/login agent → 200 token",
+      "POST /api/auth/login wrong password → 401",
+      "GET /api/auth/me (auth) → 200",
+      "GET /api/auth/me (no auth) → 401",
+      "GET /api/dashboard/stats (auth) → 200 with total_leads, pipeline_value, available_properties, overdue_tasks",
+      "GET /api/dashboard/stats (no auth) → 401",
+      "GET /api/leads (auth) → 200 list",
+      "GET /api/leads (no auth) → 401",
+      "POST /api/leads + GET verify → 200 persisted",
+      "GET /api/properties (auth) → 200",
+      "GET /api/properties (no auth) → 401"
+    ]
+  },
+  "action_items": [
+    "MINOR: Vite HMR intermittently breaks module loads during test runs. Consider building frontend in production mode (vite build) or adding better error recovery in ErrorBoundary with auto-reload.",
+    "MINOR: Update test_api.py contact submission test to match current API format (405 error - pre-existing issue unrelated to design refresh)"
+  ],
+  "updated_files": [
+    "/app/tests/playwright.config.ts",
+    "/app/tests/fixtures/helpers.ts",
+    "/app/tests/e2e/admin-dashboard.spec.ts",
+    "/app/tests/e2e/crm-golden-path.spec.ts"
+  ],
+  "test_results": {
+    "backend": "100% (14/14)",
+    "frontend": "~90% (flaky due to Vite HMR, all pass on retry)"
+  },
+  "seed_data_creation": "No new seed data created",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Visual refresh (deep navy + terracotta theme) verified. Key testids: stat-total-leads, stat-available-properties, stat-pipeline-value, stat-overdue-tasks, nav-dashboard, nav-leads, nav-properties, nav-pipeline, nav-tasks, nav-activities, nav-workflows, nav-team, nav-feed-connector, nav-settings, nav-admin, quick-login-admin/manager/agent, input-email, input-password, submit-auth-button, logout-button. Dashboard shows 3 charts (.recharts-wrapper). All backend APIs pass. Main spec files: core-flows.spec.ts, dashboard.spec.ts, admin-dashboard.spec.ts, leads.spec.ts, properties.spec.ts, pipeline.spec.ts, crm-pages.spec.ts, crm-golden-path.spec.ts. Flakiness: Vite HMR causes module load failures on ~5th-8th sequential quickLogin call - tests pass on retry."
+}
