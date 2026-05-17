@@ -283,6 +283,26 @@ Add dynamic fields to leads or properties without code changes via Settings > Cu
 
 ---
 
+## Design System — "Editorial SaaS"
+
+| Token | Light | Dark |
+|-------|-------|------|
+| Primary | `#0A2540` (deep navy) | `#FAFAFA` |
+| Accent | `#C27853` (terracotta) | `#E5A278` |
+| Background | `#FAFAFA` | `#09090B` |
+| Surface/Card | `#FFFFFF` | `#18181B` |
+| Border | `#E4E4E7` | `#27272A` |
+| Heading font | Outfit | Outfit |
+| Body font | Manrope | Manrope |
+
+**Card style:** Flat, 1px border (no shadows by default). Soft shadow on hover (`hover:shadow-sm`).
+**Sidebar:** Light gray (`bg-zinc-50`) in light mode, deep dark in dark mode. Active nav item: white bg + border + shadow.
+**Topbar:** Glassmorphism (`backdrop-blur-xl bg-background/80`).
+**Icons:** `lucide-react`, `strokeWidth={1.5}`.
+**Labels:** `text-xs font-semibold uppercase tracking-wide` for form labels.
+
+---
+
 ## Dev Notes
 
 - Backend runs on port `8001` (supervisor-managed). Never change this.

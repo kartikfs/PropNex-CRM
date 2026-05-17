@@ -2,12 +2,22 @@
 
 ## Stack
 
-- React 18 + TypeScript (Vite build)
+- React 19 + TypeScript (Vite build)
 - Tailwind CSS + shadcn/ui components
 - `react-router-dom` v6 (lazy-loaded routes)
 - `axios` (via `api` instance from `AuthContext`)
 - `recharts` for charts
-- `lucide-react` for icons
+- `lucide-react` for icons (strokeWidth=1.5)
+
+## Design Theme — "Editorial SaaS"
+
+- **Fonts**: Outfit (headings) + Manrope (body) — loaded via Google Fonts in `index.html` and `index.css`
+- **Colors**: Deep Navy `#0A2540` primary, Terracotta `#C27853` accent
+- **Cards**: Flat, 1px border (`border-border`), no default shadows, `hover:shadow-sm`
+- **Sidebar**: `bg-zinc-50` light mode / `bg-[hsl(240,6%,7%)]` dark mode; active item has white bg + border + shadow
+- **Topbar**: Glassmorphism: `backdrop-blur-xl bg-background/80`
+- **Labels**: `text-xs font-semibold uppercase tracking-wide`
+- **Buttons**: `active:scale-95` micro-interaction on press
 
 ## Directory Layout
 

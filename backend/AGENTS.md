@@ -44,6 +44,8 @@ backend/
 
 Never use hardcoded values. Missing env vars should fail fast (no defaults).
 
+**Note:** The Settings model uses `extra = "ignore"` to allow `.env` files to contain additional keys (e.g., TWILIO, SENDGRID, OPENAI placeholders) without causing Pydantic validation errors.
+
 ## Running
 
 Supervisor manages the backend on port **8001**.
